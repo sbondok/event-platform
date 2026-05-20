@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: event-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: event-worker
+  template:
+    metadata:
+      labels:
+        app: event-worker
+    spec:
+      containers:
+        - name: worker
+          image: sbondok/event-worker:v1
+          env:
+            - name: REDIS_HOST
+              value: redis
+            - name: DATABASE_URL
+              value: postgresql://eventuser:strongpassword123@postgres:5432/eventdb
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "300m"
+              memory: "256Mi"
+
